@@ -27,6 +27,9 @@ h1 {font-size:clamp(44px,7.5vw,83px);margin:0}
 .collection p {margin:5px 0 14px;color:var(--dim)}
 .status {align-self:flex-start;border-radius:4px;padding:4px 8px;background:var(--wash);color:var(--accent);font-size:12px;font-weight:650}
 .collection a {align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-size:14px}
+.collection p strong {color:var(--ink)}
+.collection .skill-link {margin-top:8px;padding:0 14px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none}
+.collection .skill-link:hover {text-decoration:underline}
 footer .wrap {border-top:1px solid var(--rule);color:var(--dim);padding:18px 0 32px;font-size:14px}
 @media (max-width:590px) {.grid {grid-template-columns:1fr}.collection {padding:18px 20px}.lead {margin-bottom:24px} header .wrap {min-height:56px}}
 </style>
@@ -36,8 +39,14 @@ footer .wrap {border-top:1px solid var(--rule);color:var(--dim);padding:18px 0 3
 <main class="wrap">
 <p class="eyebrow">Public collection</p>
 <h1>Gravity Skills</h1>
-<p class="lead">A public library for Gravity skill files. Browse and download them as they’re added.</p>
-<section class="collection" aria-labelledby="collection"><span class="status">No files yet</span><h2 id="collection">Collection</h2><p>When a skill is added, open its folder on GitHub for the files and any included instructions.</p><a href="https://github.com/alkhader7744/gravity-skills">Browse the repository <span aria-hidden="true">&nbsp;↗</span></a></section>
+<p class="lead">Welcome to the Gravity Skills library. Browse setup prompts and skills for Google Antigravity.</p>
+<article class="collection" aria-labelledby="graphify-title">
+  <span class="status">Setup prompt</span>
+  <h2 id="graphify-title">Graphify</h2>
+  <p><strong>What it does.</strong> A setup prompt for Google Antigravity that configures the Graphify CLI, a local MCP server, and skills to query and refresh your project’s code graph.</p>
+  <p><strong>Why it helps.</strong> Follow dependencies, trace calls, and see what a change could affect before opening individual files.</p>
+  <a class="skill-link" href="https://github.com/alkhader7744/gravity-skills/blob/main/graphify/SKILL-PROMPT.md">Browse &amp; download on GitHub <span aria-hidden="true">&nbsp;↗</span></a>
+</article>
 </main>
 <footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
 </body>
