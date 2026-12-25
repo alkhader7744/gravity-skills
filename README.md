@@ -4,8 +4,10 @@ A public library for Gravity skill files.
 
 ## Collection
 
-No skills have been published yet.
+### Graphify
 
-## How to browse
+**What it does.** A setup prompt for Google Antigravity that configures the Graphify CLI, a local MCP server, and skills to query and refresh your project’s code graph.
 
-When a skill is added, open its folder to find the skill files and any instructions included with it.
+**Why it helps.** Follow dependencies, trace calls, and see what a change could affect before opening individual files.
+
+[Browse & download on GitHub](graphify/SKILL-PROMPT.md) · Open **Raw** to copy the full prompt.
