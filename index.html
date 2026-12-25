@@ -3,51 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Browse the Gravity skills collection on GitHub.">
+<meta name="theme-color" content="#112f2a">
+<meta name="description" content="Browse setup prompts and skills for Google Antigravity.">
 <title>Gravity Skills</title>
 <style>
-:root {color-scheme:light;--ink:#251f21;--dim:#585254;--rule:#eae9ea;--accent:#246255;--wash:#f1f8f5}
-* {box-sizing:border-box}
-body {margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,sans-serif;text-rendering:optimizeLegibility}
-.wrap {width:min(100% - 44px, 920px);margin-inline:auto}
-header {border-bottom:1px solid var(--rule)}
-header .wrap {min-height:68px;display:flex;gap:18px;align-items:center;justify-content:space-between}
-.brand {font-size:14px;font-weight:700;letter-spacing:.035em}
-a {color:var(--accent);font-weight:650;text-underline-offset:4px}
-a:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
-.repo {display:inline-flex;align-items:center;min-height:44px;font-size:14px}
-main {padding-block:clamp(44px, 8vw, 104px) 36px}
-.eyebrow {margin:0 0 14px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-h1,h2 {font-family:Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.035em}
-h1 {font-size:clamp(44px,7.5vw,83px);margin:0}
-.lead {margin:18px 0 36px;color:var(--dim);max-width:44ch;font-size:clamp(16px,2.5vw,19px)}
-.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.collection {display:flex;flex-direction:column;padding:24px;border:1px solid var(--rule);border-radius:12px}
-.collection h2 {font-size:clamp(26px,4vw,35px);margin:14px 0 4px}
-.collection p {margin:5px 0 14px;color:var(--dim)}
-.status {align-self:flex-start;border-radius:4px;padding:4px 8px;background:var(--wash);color:var(--accent);font-size:12px;font-weight:650}
-.collection a {align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-size:14px}
-.collection p strong {color:var(--ink)}
-.collection .skill-link {margin-top:8px;padding:0 14px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none}
-.collection .skill-link:hover {text-decoration:underline}
-footer .wrap {border-top:1px solid var(--rule);color:var(--dim);padding:18px 0 32px;font-size:14px}
-@media (max-width:590px) {.grid {grid-template-columns:1fr}.collection {padding:18px 20px}.lead {margin-bottom:24px} header .wrap {min-height:56px}}
+:root{color-scheme:light;--paper:#f8f5ed;--green:#174238;--deep:#112f2a;--gold:#edc88b;--ink:#35463e;--rule:#d0c2a4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;text-rendering:optimizeLegibility}
+.wrap{width:min(100% - 48px,1120px);margin-inline:auto}
+.cover{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 83%,#234c44 0%,#173e36 43%,#112f2a 82%);color:#f9f3e5;border-bottom:5px solid #c3a065}
+.masthead{display:flex;align-items:center;gap:13px;min-height:67px;border-bottom:1px solid #e8cf9d37;font-size:clamp(16px,2.4vw,23px);font-weight:720;letter-spacing:.05em}
+.masthead svg{width:28px;height:28px;color:var(--gold);flex:none}
+.hero{position:relative;padding:33px 0 38px}
+.hero-copy{position:relative;z-index:1}
+.kicker,.label,.tag{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.kicker{color:var(--gold);margin:0 0 13px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.07;letter-spacing:-.035em}
+h1{font-size:clamp(56px,9vw,110px);line-height:.9;margin:0;letter-spacing:-.055em}
+h1 em{display:block;color:var(--gold);font-weight:400}
+.welcome{font-size:clamp(16px,2.3vw,25px);line-height:1.38;margin:20px 0 0;max-width:34ch;color:#eee9da}
+.engraving{pointer-events:none;position:absolute;width:min(48vw,480px);height:auto;right:-38px;top:50%;transform:translateY(-44%);color:var(--gold)}
+main{padding-block:30px 28px}
+.entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(39px,5vw,56px);margin:0;color:var(--green)}
+.tag{color:#2e584d;background:#eaf0e6;border:1px solid #ccd9c8;border-radius:6px;padding:4px 8px;font-size:10px;white-space:nowrap}
+.details{display:grid;gap:16px;padding-block:17px}
+.label{color:#2c584c;margin:0 0 4px;font-size:10px}
+.label span{color:#805e29;margin-right:4px}
+h3{font-size:clamp(27px,3.4vw,39px);color:var(--green);margin:0 0 5px}
+.details section>p:last-child,.empty-copy{margin:0;font-size:clamp(15px,2vw,21px);line-height:1.43}
+.actions{border-top:1px solid var(--rule);padding-top:16px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:10px 16px;background:var(--green);color:#fff8e7;border-radius:5px;text-decoration:none;font-weight:720;line-height:1.25;font-size:clamp(14px,2vw,19px)}
+.button:hover{background:#24594a;text-decoration:underline;text-underline-offset:3px}
+.button:focus-visible{outline:2px solid #875c22;outline-offset:4px}
+.empty-copy{max-width:44ch;padding-block:20px}
+@media(min-width:700px){.wrap{width:min(100% - 12%,1120px)}.masthead{min-height:93px}.masthead svg{width:35px;height:35px}.cover{border-bottom-width:7px}.hero{padding:35px 0 48px}.kicker{font-size:clamp(13px,1.6vw,19px);margin-bottom:19px}.welcome{margin-top:23px;max-width:min(54vw,37ch)}main{padding-block:36px 48px}.entry-head{padding-bottom:21px}.tag{font-size:12px;padding:6px 10px}.details{grid-template-columns:1.1fr 1fr;gap:0;padding-block:24px}.details section:first-child{padding-right:32px;border-right:1px solid var(--rule)}.details section+section{padding-left:32px}.label{font-size:12px;margin-bottom:8px}h3{margin-bottom:8px}.actions{padding-top:20px}.button{min-height:54px;padding-inline:20px}}
+@media(max-width:699px){.engraving{width:clamp(144px,49vw,240px);right:-35px;top:44%;opacity:.84}.welcome{max-width:29ch}.button{width:100%}}
+@media(max-width:350px){.wrap{width:calc(100% - 36px)}.hero{padding-block:28px 30px}h1{font-size:50px}.engraving{right:-27px;opacity:.7}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="brand">Gravity Skills</span><a class="repo" href="https://github.com/alkhader7744/gravity-skills">View on GitHub</a></div></header>
+<header class="cover">
+  <div class="wrap">
+    <div class="masthead">
+      <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="5"/><path d="M8 11h18M8 17h18M8 23h13"/></svg>
+      <span>Gravity Skills</span>
+    </div>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Public skill library</p>
+        <h1>Gravity <em>Skills</em></h1>
+        <p class="welcome">Welcome. Explore setup prompts and skills for Google Antigravity.</p>
+      </div>
+      <svg class="engraving" viewBox="0 0 424 376" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="points" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="currentColor" fill-opacity=".24"/></pattern>
+          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0v5" stroke="currentColor" stroke-opacity=".1"/></pattern>
+        </defs>
+        <path fill="url(#points)" d="M65 17h359v359H65z"/>
+        <g stroke="currentColor" stroke-width="1.35" opacity=".2">
+          <circle cx="230" cy="194" r="174"/><circle cx="230" cy="194" r="143"/><path d="M230 20v350M52 194h352" stroke-dasharray="3 8"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5"><path d="M312 63h22m-11-11v22M69 280h22m-11-11v22"/></g>
+        <g transform="rotate(-7 219 192)" stroke="currentColor" stroke-linecap="round">
+          <rect x="149" y="109" width="172" height="197" rx="14" stroke-width="1.5" opacity=".45"/>
+          <rect x="130" y="92" width="172" height="197" rx="14" stroke-width="1.65" fill="#20463d"/>
+          <rect x="131" y="93" width="170" height="195" rx="13" stroke="none" fill="url(#hatch)"/>
+          <path d="M159 127h54m-54 12h37" stroke-width="3"/>
+          <path d="M159 181h111m-111 22h111m-111 22h84m-84 22h61" stroke-width="1.5" opacity=".75"/>
+        </g>
+        <circle cx="321" cy="261" r="28" fill="currentColor"/>
+        <path d="m310 261 8 8 13-16" stroke="#174238" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
 <main class="wrap">
-<p class="eyebrow">Public collection</p>
-<h1>Gravity Skills</h1>
-<p class="lead">Welcome to the Gravity Skills library. Browse setup prompts and skills for Google Antigravity.</p>
-<article class="collection" aria-labelledby="graphify-title">
-  <span class="status">Setup prompt</span>
-  <h2 id="graphify-title">Graphify</h2>
-  <p><strong>What it does.</strong> A setup prompt for Google Antigravity that configures the Graphify CLI, a local MCP server, and skills to query and refresh your project’s code graph.</p>
-  <p><strong>Why it helps.</strong> Follow dependencies, trace calls, and see what a change could affect before opening individual files.</p>
-  <a class="skill-link" href="https://github.com/alkhader7744/gravity-skills/blob/main/graphify/SKILL-PROMPT.md">Browse &amp; download on GitHub <span aria-hidden="true">&nbsp;↗</span></a>
-</article>
+  <article aria-labelledby="graphify-title">
+    <header class="entry-head"><h2 id="graphify-title">Graphify</h2><span class="tag">Setup prompt</span></header>
+    <div class="details">
+      <section aria-labelledby="overview"><p class="label"><span>01</span> Overview</p><h3 id="overview">What it does</h3><p>A setup prompt for Google Antigravity that configures the Graphify CLI, a local MCP server, and skills to query and refresh your project’s code graph.</p></section>
+      <section aria-labelledby="value"><p class="label"><span>02</span> Practical value</p><h3 id="value">Why it helps</h3><p>Follow dependencies, trace calls, and see what a change could affect before opening individual files.</p></section>
+    </div>
+    <div class="actions"><a class="button" href="https://github.com/alkhader7744/gravity-skills/blob/main/graphify/SKILL-PROMPT.md">Browse &amp; download on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
 </main>
-<footer><div class="wrap">Hosted on GitHub Pages.</div></footer>
 </body>
 </html>
